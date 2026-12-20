@@ -1,0 +1,12 @@
+,RF_gini,RandomForest_perm,kNN_perm
+Extent,0.0036,-0.0001,0.0006
+Solidity,0.0063,0.0010,-0.0002
+Minor_Axis_Length,0.0150,-0.0001,0.0026
+Roundness,0.0262,0.0042,0.0047
+Eccentricity,0.0400,0.0008,0.0093
+Compactness,0.0414,-0.0001,0.0098
+Aspect_Ratio,0.0476,0.0019,0.0110
+Area,0.1207,0.0000,0.0117
+Convex_Area,0.1388,0.0010,0.0121
+Perimeter,0.1881,-0.0002,0.0095
+Major_Axis_Length,0.3722,0.0323,0.0137

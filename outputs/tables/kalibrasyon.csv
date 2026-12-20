@@ -1,0 +1,6 @@
+Model,Brier,"Belirsiz tane (0,2–0,8)",Belirsizdeki hata,Toplam hata
+Sabit olasılık (sınıf oranı),0.2448,,,
+kNN,0.0619,138.0000,45.0000,65.0000
+RandomForest,0.0626,99.0000,35.0000,64.0000
+LogisticRegression,0.0609,115.0000,40.0000,63.0000
+LR (yalnız uzunluk),0.0619,108.0000,37.0000,64.0000

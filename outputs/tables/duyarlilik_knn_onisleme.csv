@@ -1,0 +1,5 @@
+Ön işleme,Seçilen k,CV f1_macro ort,CV f1_macro std
+StandardScaler (ham 7),101,0.9303,0.0081
+RobustScaler (ham 7),51,0.9300,0.0109
+StandardScaler + PCA (%95 varyans),101,0.9299,0.0099
+Yüksek korelasyonlu 3 özellik çıkarıldı,101,0.9303,0.0086

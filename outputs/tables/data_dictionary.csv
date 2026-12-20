@@ -1,0 +1,9 @@
+Değişken,Tip,Birim,Açıklama,Aralık / Değerler,Eksik
+Area,int64,piksel,Tane sınırları içindeki piksel sayısı,7551 – 18913,0
+Perimeter,float64,piksel,Tane sınırının çevre uzunluğu,359.1000 – 548.4460,0
+Major_Axis_Length,float64,piksel,Taneye çizilebilen en uzun eksen,145.2645 – 239.0105,0
+Minor_Axis_Length,float64,piksel,En kısa (dik) eksen,59.5324 – 107.5424,0
+Eccentricity,float64,oran,Aynı momentli elipsin basıklığı (0 = daire),0.7772 – 0.9480,0
+Convex_Area,int64,piksel,Taneyi saran en küçük dışbükey kabuğun piksel sayısı,7723 – 19099,0
+Extent,float64,oran,Tane alanı / sınırlayıcı kutu alanı,0.4974 – 0.8610,0
+Class,str,kategori,HEDEF: pirinç çeşidi (Cammeo / Osmancik),"Cammeo, Osmancik",0

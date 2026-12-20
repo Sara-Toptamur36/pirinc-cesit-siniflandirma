@@ -1,0 +1,4 @@
+Model,1-SE alt sınırı,CV ham7,1-SE seçimi,Test f1_macro ham7,Test BA ham7,Test f1_macro 11 özellik,Test BA 11 özellik
+kNN,0.9281,0.9303,ham7,0.9029,0.9008,0.9126,0.9111
+RandomForest,0.9255,0.9299,ham7,0.9122,0.9092,0.9137,0.9115
+LogisticRegression,0.9324,0.9336,ham7,0.9178,0.9157,0.9150,0.9127

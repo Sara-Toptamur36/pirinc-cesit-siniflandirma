@@ -1,0 +1,5 @@
+Gerçek,Durum,Major_Axis_Length,Area,Eccentricity,Aspect_Ratio,Minor_Axis_Length
+Cammeo,doğru,207.477,14353.557,0.902,2.335,89.087
+Cammeo,hatalı,186.655,12087.718,0.894,2.242,83.455
+Osmancik,doğru,175.565,11438.479,0.877,2.097,84.021
+Osmancik,hatalı,196.166,13089.720,0.898,2.285,86.099

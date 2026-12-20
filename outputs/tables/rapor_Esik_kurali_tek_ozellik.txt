@@ -1,0 +1,8 @@
+              precision    recall  f1-score   support
+
+    Osmancik     0.9326    0.9197    0.9261       436
+      Cammeo     0.8946    0.9110    0.9027       326
+
+    accuracy                         0.9160       762
+   macro avg     0.9136    0.9154    0.9144       762
+weighted avg     0.9163    0.9160    0.9161       762

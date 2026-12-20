@@ -1,0 +1,4 @@
+Model,AUC,AUC eşik kuralı,Fark,GA alt,GA üst
+kNN,0.9748,0.9741,0.0007,-0.0024,0.0040
+RandomForest,0.9730,0.9741,-0.0011,-0.0046,0.0020
+LogisticRegression,0.9756,0.9741,0.0014,-0.0007,0.0037

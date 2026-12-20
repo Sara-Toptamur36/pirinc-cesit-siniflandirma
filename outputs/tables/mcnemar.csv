@@ -1,0 +1,6 @@
+A,B,Yalnız A doğru,Yalnız B doğru,McNemar p (kesin),"Anlamlı (p<0,05)"
+RandomForest,kNN,9,8,1,hayır
+RandomForest,Eşik kuralı (tek özellik),11,11,1,hayır
+kNN,Eşik kuralı (tek özellik),15,16,1,hayır
+LogisticRegression,RandomForest,6,5,1,hayır
+RandomForest,Dummy (most_frequent),287,25,1.423e-57,evet

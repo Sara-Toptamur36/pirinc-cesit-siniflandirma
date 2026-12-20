@@ -1,0 +1,19 @@
+Kontrol,Sayı (önce),Sayı (sonra)
+Satır sayısı,3810,3810
+Sütun sayısı,8,8
+Eksik değer (toplam),0,0
+Birebir tekrarlı satır,0,0
+"Aynı özellik, farklı etiket (çelişkili)",0,0
+Geçersiz: Area <= 0,0,0
+Geçersiz: Minor > Major eksen,0,0
+Geçersiz: Area > Convex_Area,0,0
+"Geçersiz: Extent [0,1] dışı",0,0
+"Geçersiz: Eccentricity [0,1] dışı",0,0
+Bilinmeyen sınıf etiketi,0,0
+IQR aykırı (silinmedi): Area,4,4
+IQR aykırı (silinmedi): Perimeter,0,0
+IQR aykırı (silinmedi): Major_Axis_Length,0,0
+IQR aykırı (silinmedi): Minor_Axis_Length,65,65
+IQR aykırı (silinmedi): Eccentricity,21,21
+IQR aykırı (silinmedi): Convex_Area,3,3
+IQR aykırı (silinmedi): Extent,0,0

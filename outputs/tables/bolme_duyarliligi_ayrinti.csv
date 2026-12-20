@@ -1,0 +1,41 @@
+Seed,Model,f1_macro,BA,ROC-AUC
+1,Eşik kuralı (tek özellik),0.9412,0.9430,0.9860
+1,LogisticRegression,0.9463,0.9452,0.9875
+1,kNN,0.9489,0.9479,0.9852
+1,RandomForest,0.9409,0.9399,0.9846
+2,Eşik kuralı (tek özellik),0.9141,0.9134,0.9777
+2,LogisticRegression,0.9265,0.9280,0.9796
+2,kNN,0.9239,0.9257,0.9782
+2,RandomForest,0.9197,0.9204,0.9755
+3,Eşik kuralı (tek özellik),0.9294,0.9323,0.9831
+3,LogisticRegression,0.9422,0.9406,0.9839
+3,kNN,0.9329,0.9322,0.9778
+3,RandomForest,0.9339,0.9314,0.9828
+4,Eşik kuralı (tek özellik),0.9360,0.9384,0.9814
+4,LogisticRegression,0.9372,0.9387,0.9830
+4,kNN,0.9319,0.9338,0.9751
+4,RandomForest,0.9373,0.9391,0.9818
+5,Eşik kuralı (tek özellik),0.9293,0.9311,0.9780
+5,LogisticRegression,0.9316,0.9311,0.9794
+5,kNN,0.9261,0.9253,0.9783
+5,RandomForest,0.9328,0.9318,0.9768
+6,Eşik kuralı (tek özellik),0.9216,0.9258,0.9775
+6,LogisticRegression,0.9332,0.9349,0.9793
+6,kNN,0.9293,0.9311,0.9741
+6,RandomForest,0.9294,0.9323,0.9792
+7,Eşik kuralı (tek özellik),0.9304,0.9311,0.9758
+7,LogisticRegression,0.9288,0.9280,0.9767
+7,kNN,0.9207,0.9196,0.9741
+7,RandomForest,0.9220,0.9207,0.9759
+8,Eşik kuralı (tek özellik),0.9235,0.9230,0.9817
+8,LogisticRegression,0.9245,0.9222,0.9839
+8,kNN,0.9165,0.9146,0.9810
+8,RandomForest,0.9124,0.9104,0.9793
+9,Eşik kuralı (tek özellik),0.9174,0.9200,0.9774
+9,LogisticRegression,0.9250,0.9253,0.9804
+9,kNN,0.9237,0.9242,0.9783
+9,RandomForest,0.9199,0.9219,0.9776
+10,Eşik kuralı (tek özellik),0.9358,0.9368,0.9834
+10,LogisticRegression,0.9356,0.9349,0.9833
+10,kNN,0.9303,0.9303,0.9800
+10,RandomForest,0.9290,0.9295,0.9813

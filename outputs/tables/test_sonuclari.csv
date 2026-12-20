@@ -1,0 +1,7 @@
+Model,Rol,Özellik seti,Parametreler,CV f1_macro,CV BA,Test f1_macro,Test f1_macro %95 GA,Test BA,Test Accuracy,Precision Cammeo,Recall Cammeo,Precision Osmancik,Recall Osmancik,Test ROC-AUC
+Dummy (most_frequent),baseline,ham7,{},0.3639 ± 0.0002,0.5000 ± 0.0000,0.3639,"[0.349, 0.377]",0.5000,0.5722,0.0000,0.0000,0.5722,1.0000,0.5000
+Dummy (stratified),baseline,ham7,{},0.4891 ± 0.0006,0.4891 ± 0.0006,0.5064,"[0.470, 0.540]",0.5064,0.5171,0.4352,0.4325,0.5776,0.5803,0.5064
+Eşik kuralı (tek özellik),baseline,ham7,"{""feature"": ""Major_Axis_Length"", ""eşik (orijinal birim)"": 190.821, ""yön"": "">""}",0.9292 ± 0.0078,0.9308 ± 0.0070,0.9144,"[0.893, 0.936]",0.9154,0.9160,0.8946,0.9110,0.9326,0.9197,0.9741
+kNN,model,ham7+turetilmis4,"{""n_neighbors"": 101, ""p"": 2, ""weights"": ""uniform""}",0.9316 ± 0.0079,0.9315 ± 0.0080,0.9126,"[0.892, 0.933]",0.9111,0.9147,0.9117,0.8865,0.9169,0.9358,0.9748
+RandomForest,model,ham7+turetilmis4,"{""class_weight"": null, ""max_depth"": 5, ""min_samples_leaf"": 1, ""n_estimators"": 200}",0.9300 ± 0.0100,0.9298 ± 0.0097,0.9137,"[0.893, 0.933]",0.9115,0.9160,0.9199,0.8804,0.9133,0.9427,0.9730
+LogisticRegression,referans,ham7+turetilmis4,"{""C"": 0.1}",0.9349 ± 0.0055,0.9345 ± 0.0052,0.9150,"[0.894, 0.935]",0.9127,0.9173,0.9228,0.8804,0.9135,0.9450,0.9756

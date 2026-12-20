@@ -1,0 +1,7 @@
+Model,FN (Cammeo→Osmancik),FP (Osmancik→Cammeo),Toplam hata
+Eşik kuralı (tek özellik),29.0,35.0,64
+kNN,37.0,28.0,65
+RandomForest,39.0,25.0,64
+LogisticRegression,39.0,24.0,63
+Dört modelin de yanıldığı tane,,,47
+En az bir modelin yanıldığı tane,,,84

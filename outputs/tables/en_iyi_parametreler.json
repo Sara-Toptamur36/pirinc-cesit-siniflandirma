@@ -1,0 +1,44 @@
+{
+  "ham7|Dummy (most_frequent)": {},
+  "ham7|Dummy (stratified)": {},
+  "ham7|Eşik kuralı (tek özellik)": {
+    "feature": "Major_Axis_Length",
+    "eşik (orijinal birim)": 190.821,
+    "yön": ">"
+  },
+  "ham7|LogisticRegression": {
+    "C": 10
+  },
+  "ham7|kNN": {
+    "n_neighbors": 101,
+    "p": 1,
+    "weights": "distance"
+  },
+  "ham7|RandomForest": {
+    "class_weight": null,
+    "max_depth": 5,
+    "min_samples_leaf": 5,
+    "n_estimators": 500
+  },
+  "ham7+turetilmis4|Dummy (most_frequent)": {},
+  "ham7+turetilmis4|Dummy (stratified)": {},
+  "ham7+turetilmis4|Eşik kuralı (tek özellik)": {
+    "feature": "Major_Axis_Length",
+    "eşik (orijinal birim)": 190.821,
+    "yön": ">"
+  },
+  "ham7+turetilmis4|LogisticRegression": {
+    "C": 0.1
+  },
+  "ham7+turetilmis4|kNN": {
+    "n_neighbors": 101,
+    "p": 2,
+    "weights": "uniform"
+  },
+  "ham7+turetilmis4|RandomForest": {
+    "class_weight": null,
+    "max_depth": 5,
+    "min_samples_leaf": 1,
+    "n_estimators": 200
+  }
+}
