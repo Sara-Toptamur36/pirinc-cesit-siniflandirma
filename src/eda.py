@@ -1,7 +1,8 @@
 """Keşifsel Veri Analizi: grafikler (outputs/figures) ve tablolar (outputs/tables).
 
-Bu adımdaki grafikler betimseldir (tüm temiz veri). Model kararı veren hiçbir şey
-(eşik, ölçekleme, hiperparametre) burada öğrenilmez; onlar yalnız eğitim kümesinde yapılır.
+Tüm grafikler ve istatistikler YALNIZ EĞİTİM KÜMESİNDE (3.048 tane) hesaplanır; test kümesi
+keşif aşamasında hiç görülmez. Aykırı değer tablosu ise veri kalitesi kontrolüdür ve tüm temiz
+veride hesaplanır (hiçbir satır silinmez).
 """
 import matplotlib
 matplotlib.use("Agg")
@@ -32,7 +33,7 @@ def class_distribution(df):
         ax.text(b.get_x() + b.get_width() / 2, v + 30, f"{v}\n(%{100 * v / counts.sum():.1f})",
                 ha="center", va="bottom")
     ax.set_ylabel("Tane sayısı")
-    ax.set_title("Sınıf dağılımı")
+    ax.set_title("Sınıf dağılımı (eğitim kümesi)")
     ax.set_ylim(0, counts.max() * 1.25)
     _save(fig, "E1_sinif_dagilimi.png")
 
@@ -135,7 +136,8 @@ def pca_plot(df):
     from .data import load_split
     _, tr, _ = load_split()
     pipe = make_pipeline(StandardScaler(), PCA(n_components=2, random_state=C.RANDOM_STATE))
-    pipe.fit(df[C.RAW_FEATURES].iloc[tr])
+    df = df.iloc[tr]                      # yalnız eğitim taneleri uydurulur ve çizilir
+    pipe.fit(df[C.RAW_FEATURES])
     pca = pipe.named_steps["pca"]
     P = pipe.transform(df[C.RAW_FEATURES])
     fig, ax = plt.subplots(figsize=(4.6, 3.5))
@@ -164,15 +166,18 @@ def outlier_table(df):
 
 def run():
     C.ensure_dirs()
-    df = add_shape_features(pd.read_csv(C.CLEAN_CSV))
+    from .data import load_split
+    full, tr, _ = load_split()
+    full = add_shape_features(full)
+    outlier_table(full)                   # veri kalitesi kontrolü: tüm temiz veri
+    df = full.iloc[tr].reset_index(drop=True)   # keşifsel analiz: yalnız eğitim kümesi
     class_distribution(df)
     t = descriptive_table(df)
     boxplots(df)
     density_plots(df)
     correlation(df)
     scatter_pairs(df)
-    pca_plot(df)
-    outlier_table(df)
+    pca_plot(full)                        # fonksiyon kendi içinde yalnız eğitim satırlarını kullanır
     print("[eda] grafikler ->", C.FIG_DIR.relative_to(C.ROOT))
     return t
 

@@ -28,6 +28,7 @@ WHERE Area <= 0
    OR Eccentricity NOT BETWEEN 0 AND 1;
 
 -- uzunluk_dilimlerine_gore_sinif
+-- (keşif sorgusu: yalnız eğitim kümesi, test satırları bolme tablosuyla dışlanır)
 SELECT CASE
          WHEN Major_Axis_Length < 175 THEN '1) <175'
          WHEN Major_Axis_Length < 190 THEN '2) 175-190'
@@ -37,6 +38,7 @@ SELECT CASE
        SUM(Class = 'Cammeo')   AS cammeo,
        SUM(Class = 'Osmancik') AS osmancik,
        ROUND(100.0 * SUM(Class = 'Cammeo') / COUNT(*), 1) AS cammeo_yuzde
-FROM rice
+FROM rice JOIN bolme USING (row)
+WHERE bolme.split = 'train'
 GROUP BY buyuk_eksen_dilimi
 ORDER BY buyuk_eksen_dilimi;

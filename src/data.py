@@ -103,9 +103,15 @@ def data_dictionary(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def run_sql(df: pd.DataFrame) -> dict:
-    """Temiz veriyi SQLite'a yükler ve sql/queries.sql içindeki sorguları çalıştırır."""
+    """Temiz veriyi SQLite'a yükler ve sql/queries.sql içindeki sorguları çalıştırır.
+
+    `bolme` tablosu her satırın eğitim/test etiketini tutar; keşif amaçlı sorgular yalnız
+    eğitim satırlarını kullanır (veri kalitesi sorguları tüm veride çalışır).
+    """
+    split = pd.read_csv(C.SPLIT_CSV)
     with sqlite3.connect(C.DB_FILE) as con:
-        df.to_sql("rice", con, if_exists="replace", index=False)
+        df.rename_axis("row").to_sql("rice", con, if_exists="replace", index=True)
+        split.to_sql("bolme", con, if_exists="replace", index=False)
         text = (C.SQL_DIR / "queries.sql").read_text(encoding="utf-8")
         results = {}
         for block in text.split(";"):
@@ -151,8 +157,8 @@ def run() -> pd.DataFrame:
     qa.to_csv(C.TAB_DIR / "data_quality.csv", index=False)
     df.to_csv(C.CLEAN_CSV, index=False)
     data_dictionary(df).to_csv(C.TAB_DIR / "data_dictionary.csv", index=False)
+    train_test_indices(df)    # önce bölme: SQL'deki keşif sorgusu yalnız eğitim satırlarını kullanır
     run_sql(df)
-    train_test_indices(df)
     print(f"[data] ham {len(raw)} satır -> temiz {len(df)} satır; "
           f"sınıflar: {df[C.TARGET].value_counts().to_dict()}")
     return df

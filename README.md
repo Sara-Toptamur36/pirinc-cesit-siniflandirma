@@ -123,9 +123,9 @@ Bu sonuçlardan çıkan başlıca bulgular:
   ya da çeşitlerde sonuçlar genellenmeyebilir.
 - **Özellikler:** Yalnız morfolojik özellikler var; renk ve doku özellikleri yok.
   Hataların çoğu, iki çeşidin boyutlarının örtüştüğü bölgede toplanıyor.
-- **Betimsel EDA:** Kutu grafikleri, yoğunluk grafikleri ve korelasyon tüm temiz veri üzerinde
-  çizildi. Bu grafiklerden model ayarı seçilmedi. PCA grafiği (E7) yalnız eğitim kümesine
-  uydurulmuştur.
+- **EDA:** Tüm keşifsel analiz (grafikler, betimsel istatistik, uzunluk SQL sorgusu) yalnız eğitim
+  kümesinde yapıldı; test kümesi bu aşamada görülmedi. Aykırı değer tablosu veri kalitesi kontrolü
+  olarak tüm veride hesaplandı (hiçbir satır silinmedi).
 - **Ek referans model:** LogisticRegression vize önerisinde yoktu. Literatürde bu veride en
   iyi sonucu verdiği için yalnızca referans olarak eklendi. Hipotez, vizedeki modellerle
   (kNN, RandomForest) değerlendirilmiştir.
