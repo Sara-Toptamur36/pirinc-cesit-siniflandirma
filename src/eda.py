@@ -98,15 +98,10 @@ def density_plots(df):
 
 def correlation(df):
     corr = df[ALL_FEATS].corr()
-    fig, ax = plt.subplots(figsize=(5.6, 4.6))
+    fig, ax = plt.subplots(figsize=(5.2, 4.6))
     im = ax.imshow(corr, cmap="RdBu_r", vmin=-1, vmax=1)
-    ax.set_xticks(range(len(ALL_FEATS)), ALL_FEATS, rotation=45, ha="right")
-    ax.set_yticks(range(len(ALL_FEATS)), ALL_FEATS)
-    for i in range(len(ALL_FEATS)):
-        for j in range(len(ALL_FEATS)):
-            v = corr.iloc[i, j]
-            ax.text(j, i, f"{v:.2f}".replace("0.", "."), ha="center", va="center", fontsize=6.5,
-                    color="white" if abs(v) > 0.6 else "black")
+    ax.set_xticks(range(len(ALL_FEATS)), ALL_FEATS, rotation=45, ha="right", fontsize=10)
+    ax.set_yticks(range(len(ALL_FEATS)), ALL_FEATS, fontsize=10)
     fig.colorbar(im, ax=ax, shrink=0.8)
     ax.set_title("Pearson korelasyon matrisi")
     _save(fig, "E5_korelasyon.png")
