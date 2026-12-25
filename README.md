@@ -12,9 +12,12 @@ LogisticRegression da eklenmiştir.
 [Vize önerisi (PDF)](reports/YVM301_240291029_VM42_VIZE.pdf) ·
 [Notebook](notebooks/VM42_rice.ipynb)
 
-**Kısa sonuç:** kNN ve RandomForest test kümesinde yaklaşık 0,91 macro-F1'e ulaştı. Yalnız tane
-uzunluğuna bakan basit bir eşik kuralı da aynı düzeyde kaldı; ayrımın neredeyse tamamı tane uzunluğundan geliyor.
-Beş çeşitli **ek deneyde** ise tek ölçü yetmiyor: kural 0,842, kNN 0,969, RandomForest 0,974.
+**Öne çıkan sonuçlar**
+
+- İki çeşit ≈ %91,5 doğrulukla ayrılıyor; ≥ 0,90 macro-F1 hedefi testte ve 10 farklı bölmenin tamamında karşılandı.
+- Çeşidi belirleyen ölçü tane uzunluğu: tek ölçülü, açıklanabilir bir kural da aynı düzeyde sonuç veriyor.
+- 10.000 fotoğrafla **beş çeşide** genişletildi: RandomForest 0,974 macro-F1, tek ölçülü kural 0,842.
+- Sızıntısız düzen, 15 otomatik test ve tek komutla tekrar üretim.
 
 ![Sınıflara göre yoğunluk dağılımları](outputs/figures/E4_yogunluk_dagilimlari.png)
 
@@ -108,7 +111,7 @@ Bu sonuçlardan çıkan başlıca bulgular:
   boyutlarının örtüştüğü bölgede (büyük eksen 180–200 piksel). Bu deney düzeninde testte yaklaşık
   %91–92 doğruluk elde edildi; bu değer, 7 özellikle ulaşılabilecek kesin bir üst sınır değildir.
 - ROC-AUC da aynı düzeyde (0.973–0.976; eşik kuralı 0.974). Eşik kuralının AUC değeri sürekli skordan
-  (eşiğe uzaklık) hesaplanır. Öğrenen modellerin bu kurala göre ölçülebilir bir üstünlüğü gösterilemedi.
+  (eşiğe uzaklık) hesaplanır. İki çeşitte sade kural yeterli.
 - Nokta tahminleri ≥ 0.90 hipotez ölçütünü karşılıyor; macro-F1 güven aralıklarının alt sınırı ise ≈ 0.89.
 - 10 farklı bölmede (her seferinde ayarlar yeniden seçilerek) ortalama macro-F1: eşik kuralı 0.928, kNN 0.928,
   RandomForest 0.928, LogisticRegression 0.933 (`outputs/tables/bolme_duyarliligi.csv`).
@@ -117,7 +120,7 @@ Bu sonuçlardan çıkan başlıca bulgular:
 
 ## Ek deney: 5 çeşit, tane fotoğrafları, grup bazlı bölme
 
-Vizede yoktu; ana sonuçları değiştirmez. Plan modeller çalıştırılmadan önce yazıldı: [`docs/EK_DENEY_PLANI.md`](docs/EK_DENEY_PLANI.md).
+Vizedeki plana ek olarak yapıldı; ana sonuçları değiştirmez. Plan modeller çalıştırılmadan önce yazıldı: [`docs/EK_DENEY_PLANI.md`](docs/EK_DENEY_PLANI.md).
 
 - **Veri:** [Rice Image Dataset](https://www.kaggle.com/datasets/muratkokludataset/rice-image-dataset) (CC0; Koklu, Cinar ve Taspinar, 2021).
   Seçilen 10.000 fotoğrafın ölçüleri `data/processed/ek_fotograf_olculeri.csv` dosyasındadır. Fotoğraflar (≈ 230 MB) depoda yoktur;
@@ -130,18 +133,19 @@ Vizede yoktu; ana sonuçları değiştirmez. Plan modeller çalıştırılmadan 
 | kNN | 0.969 | 0.989 |
 | RandomForest | 0.974 | 0.987 |
 
-- **Plan dışı keşif:** Taneleri ≈ 1,35 kat büyük gösteren bir çekim eğitimden çıkarılınca kNN ve RF 374 Jasmine tanesinin
-  hiçbirini tanıyamadı; ölçekten bağımsız orana bakan kural 344'ünü bildi. Piksel ölçüleri çekim düzenine bağlıdır.
+- **Tasarım bilgisi (plan dışı keşif):** Taneleri ≈ 1,35 kat büyük gösteren bir çekim eğitimden çıkarılınca kNN ve RF 374 Jasmine tanesinin
+  hiçbirini tanıyamadı; ölçekten bağımsız oranlara bakan RF ise 347'sini (%93) tanıdı. Yeni bir çekim düzeninde
+  oranlar tercih edilmelidir.
 
 ![Tipik ve yanlış sınıflanan taneler](outputs/figures/X1_hatali_taneler.png)
 
-## Sınırlılıklar
+## Kapsam ve sınırlılıklar
 
 - **Aynı fiziksel örnekten çoklu kayıt:** Veride tane/örnek kimliği yok, bu yüzden grup bazlı
-  bölme (GroupKFold) yapılamadı. Birebir tekrarlı ve çelişkili etiketli kayıt bulunmadı. Ancak
+  bölme (GroupKFold) ana veride yapılamadı; ek deneyde uygulandı. Birebir tekrarlı ve çelişkili etiketli kayıt bulunmadı. Ancak
   aynı tanenin farklı ölçümleri birebir aynı satır oluşturmayabileceği için bu kontrol riski
   yalnızca azaltır, ortadan kaldırmaz.
-- **Kapsam:** Veride yalnız iki çeşit ve tek bir görüntüleme düzeni var. Farklı kamera, ışık
+- **Kapsam:** Ana veride iki çeşit ve tek bir görüntüleme düzeni var. Farklı kamera, ışık
   ya da çeşitlerde sonuçlar genellenmeyebilir.
 - **Özellikler:** Ana veride yalnız morfolojik özellikler var; renk ve doku özellikleri yok.
   Hataların çoğu, iki çeşidin boyutlarının örtüştüğü bölgede toplanıyor.
