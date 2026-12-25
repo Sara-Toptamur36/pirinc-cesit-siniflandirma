@@ -5,6 +5,9 @@ scipy==1.18.1
 scikit-learn==1.9.1
 joblib==1.6.0
 matplotlib==3.11.2
+# Ek deney (src/extra_images.py): fotoğraftan ölçü çıkarma
+scikit-image==0.26.0
+pillow==12.3.0
 # Otomatik testler için
 pytest==9.1.1
 # Notebook'u çalıştırmak için (isteğe bağlı)
