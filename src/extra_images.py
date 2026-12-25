@@ -15,6 +15,7 @@ from concurrent.futures import ProcessPoolExecutor
 import joblib
 import numpy as np
 import pandas as pd
+from sklearn.base import clone
 from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, balanced_accuracy_score, confusion_matrix, f1_score
@@ -127,7 +128,7 @@ def fit_all(d, tr, te, grouped):
         X = d[cols].to_numpy()
         for name, pipe, grid in models(len(cols)):
             gs = GridSearchCV(pipe, grid, scoring=C.SCORING_REFIT, cv=cv, n_jobs=4)
-            gs.fit(X[tr], y[tr], groups=d.group.to_numpy()[tr])
+            gs.fit(X[tr], y[tr], **({"groups": d.group.to_numpy()[tr]} if grouped else {}))
             p = gs.predict(X[te])
             best = dict(gs.best_params_)
             if name == RULE:
@@ -154,6 +155,54 @@ def diff_ci(d, te, pa, pb):
         b.append(f(i))
     lo, hi = np.percentile(b, [2.5, 97.5])
     return f(np.arange(len(y))), lo, hi
+
+
+def error_figure(d, tr, e, n=10):
+    """Üst satır: eğitimde çeşidinin ortancasına en yakın tane. Alt satırlar: RF'nin en emin olduğu n yanlış."""
+    if not ZIP.exists():
+        print("[ek] fotoğraf arşivi yok; hata görseli yenilenmedi (--extract ile indirilir)")
+        return
+    import matplotlib.pyplot as plt
+    from PIL import Image
+    t = d.iloc[tr]
+    items = []
+    for c, g in t.groupby("Class"):
+        x = g[C.RAW_FEATURES]
+        dist = (((x - x.median()) / x.std()) ** 2).sum(axis=1)
+        items.append((g.loc[dist.idxmin(), "file"], f"Tipik {c}", "black"))
+    for _, r in e.head(n).iterrows():
+        items.append((r.file, f"Gerçek: {r.Class}\nTahmin: {r.Tahmin} (%{100 * r['Olasılık']:.0f})", "#C0392B"))
+    fig, ax = plt.subplots(3, 5, figsize=(9, 6.1))
+    with zipfile.ZipFile(ZIP) as z:
+        for a, (f, title, col) in zip(ax.ravel(), items):
+            a.imshow(Image.open(io.BytesIO(z.read(f)))); a.set_title(title, fontsize=9.5, color=col); a.axis("off")
+    fig.tight_layout()
+    fig.savefig(C.FIG_DIR / "X1_hatali_taneler.png", dpi=170)
+    plt.close(fig)
+
+
+def unseen_session(d, tr, fitted):
+    """PLAN DIŞI KEŞİF (sonuçlar görüldükten sonra eklendi). Jasmine'in 24-29. gruplarında ölçüler ≈ 1,35 kat
+    büyüktür (farklı çekim ölçeği). Bu çekim eğitimden tümüyle çıkarılır, sonra yalnız bu taneler tahmin edilir.
+    Ayarlar grup bazlı deneydekiyle aynıdır; yalnız ölçekten bağımsız oranlar için RF'nin ayarı devralınır."""
+    from .features import add_shape_features
+    dd = add_shape_features(d)
+    late = d.Class.eq("Jasmine") & (d.group.str[-2:].astype(int) >= 23)      # 23. grup karışık: eğitimde de testte de yok
+    in_tr = np.isin(np.arange(len(d)), tr)
+    a, b = np.flatnonzero(in_tr & ~late), np.flatnonzero(late & (d.group != "Jasmine_23"))
+    ratios = ["Eccentricity", "Extent"] + C.ENGINEERED_FEATURES
+    rows = []
+    for name, cols in ((RULE, C.RAW_FEATURES), ("kNN", C.RAW_FEATURES), ("RandomForest", C.RAW_FEATURES),
+                       ("RandomForest, yalnız oranlar", ratios)):
+        m = clone(fitted["7 ölçü", name.split(",")[0]])
+        m.fit(dd[cols].to_numpy()[a], d.Class.to_numpy()[a])
+        p = m.predict(dd[cols].to_numpy()[b])
+        top = pd.Series(p).value_counts()
+        rows.append({"Model": name, "Doğru bilinen": int((p == "Jasmine").sum()), "n": len(b),
+                     "Recall": (p == "Jasmine").mean(), "En sık tahmin": f"{top.index[0]} ({top.iloc[0]})"})
+    r = pd.DataFrame(rows)
+    r.to_csv(C.TAB_DIR / "ek_gorulmemis_cekim.csv", index=False, float_format="%.4f")
+    print(r.to_string(index=False))
 
 
 def run():
@@ -189,6 +238,8 @@ def run():
     e["Renkli RF tahmini"] = pred[mc, "RandomForest"]
     e = e[e.Class != e.Tahmin].sort_values("Olasılık", ascending=False)
     e.to_csv(C.TAB_DIR / "ek_hatalar_RF.csv", index=False, float_format="%.4g")
+    error_figure(d, tr, e)
+    unseen_session(d, tr, fitted)
     joblib.dump(rf, C.MODEL_DIR / "ek_7olcu__RandomForest.joblib", compress=3)
     print(res.to_string(index=False)); print(ci.to_string(index=False)); print("hata:", len(e))
 

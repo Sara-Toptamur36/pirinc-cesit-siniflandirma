@@ -1,0 +1,6 @@
+A,B,Fark,GA alt,GA üst
+RandomForest (7 ölçü),Tek ölçülü kural (7 ölçü),0.1312,0.1105,0.1520
+kNN (7 ölçü),Tek ölçülü kural (7 ölçü),0.1267,0.1056,0.1487
+RandomForest (7 ölçü),kNN (7 ölçü),0.0045,-0.0010,0.0106
+RandomForest (7 ölçü + renk),RandomForest (7 ölçü),0.0131,0.0072,0.0198
+kNN (7 ölçü + renk),kNN (7 ölçü),0.0196,0.0099,0.0301

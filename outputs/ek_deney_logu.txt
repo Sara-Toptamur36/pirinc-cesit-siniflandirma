@@ -1,0 +1,33 @@
+                       Model  Doğru bilinen   n   Recall En sık tahmin
+            Tek ölçülü kural            344 374 0.919786 Jasmine (344)
+                         kNN              0 374 0.000000 Basmati (274)
+                RandomForest              0 374 0.000000 Basmati (241)
+RandomForest, yalnız oranlar            347 374 0.927807 Jasmine (347)
+   Bölme    Özellikler            Model                                       Ayar  CV macro-F1  Test macro-F1  Test BA  Test Accuracy  Hata  n_test
+    grup        7 ölçü            Dummy                                         {}     0.063029       0.064246 0.200000       0.191349  1589    1965
+    grup        7 ölçü Tek ölçülü kural                   {'ölçü': 'Eccentricity'}     0.869631       0.842428 0.844063       0.847837   299    1965
+    grup        7 ölçü              kNN {'n_neighbors': 15, 'weights': 'distance'}     0.973587       0.969168 0.969156       0.968957    61    1965
+    grup        7 ölçü     RandomForest {'max_depth': None, 'min_samples_leaf': 5}     0.976262       0.973653 0.973557       0.973537    52    1965
+    grup 7 ölçü + renk            Dummy                                         {}     0.063029       0.064246 0.200000       0.191349  1589    1965
+    grup 7 ölçü + renk Tek ölçülü kural                   {'ölçü': 'Eccentricity'}     0.869631       0.842428 0.844063       0.847837   299    1965
+    grup 7 ölçü + renk              kNN   {'n_neighbors': 5, 'weights': 'uniform'}     0.992707       0.988813 0.988866       0.988804    22    1965
+    grup 7 ölçü + renk     RandomForest {'max_depth': None, 'min_samples_leaf': 1}     0.986749       0.986705 0.986551       0.986768    26    1965
+rastgele        7 ölçü            Dummy                                         {}     0.066667       0.066667 0.200000       0.200000  1600    2000
+rastgele        7 ölçü Tek ölçülü kural                   {'ölçü': 'Eccentricity'}     0.864052       0.865961 0.866500       0.866500   267    2000
+rastgele        7 ölçü              kNN {'n_neighbors': 31, 'weights': 'distance'}     0.976627       0.972042 0.972000       0.972000    56    2000
+rastgele        7 ölçü     RandomForest {'max_depth': None, 'min_samples_leaf': 5}     0.978005       0.974538 0.974500       0.974500    51    2000
+rastgele 7 ölçü + renk            Dummy                                         {}     0.066667       0.066667 0.200000       0.200000  1600    2000
+rastgele 7 ölçü + renk Tek ölçülü kural                   {'ölçü': 'Eccentricity'}     0.864052       0.865961 0.866500       0.866500   267    2000
+rastgele 7 ölçü + renk              kNN   {'n_neighbors': 5, 'weights': 'uniform'}     0.993504       0.992509 0.992500       0.992500    15    2000
+rastgele 7 ölçü + renk     RandomForest {'max_depth': None, 'min_samples_leaf': 1}     0.987248       0.982521 0.982500       0.982500    35    2000
+                           A                         B     Fark    GA alt   GA üst
+       RandomForest (7 ölçü) Tek ölçülü kural (7 ölçü) 0.131225  0.110468 0.151979
+                kNN (7 ölçü) Tek ölçülü kural (7 ölçü) 0.126740  0.105584 0.148657
+       RandomForest (7 ölçü)              kNN (7 ölçü) 0.004485 -0.001042 0.010555
+RandomForest (7 ölçü + renk)     RandomForest (7 ölçü) 0.013052  0.007162 0.019843
+         kNN (7 ölçü + renk)              kNN (7 ölçü) 0.019645  0.009916 0.030112
+hata: 52
+
+real	1m9.762s
+user	0m0.000s
+sys	0m0.015s

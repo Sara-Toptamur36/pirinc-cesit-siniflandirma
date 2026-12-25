@@ -1,0 +1,5 @@
+Model,Doğru bilinen,n,Recall,En sık tahmin
+Tek ölçülü kural,344,374,0.9198,Jasmine (344)
+kNN,0,374,0.0000,Basmati (274)
+RandomForest,0,374,0.0000,Basmati (241)
+"RandomForest, yalnız oranlar",347,374,0.9278,Jasmine (347)

@@ -45,3 +45,16 @@ Satır içinde hesaplanır; veriden istatistik öğrenmez, bu yüzden veri sız�
 Eksik değer 0, birebir tekrar 0, çelişkili etiket 0, fiziksel olarak geçersiz kayıt 0.
 IQR yöntemiyle aykırı değerler: Minor_Axis 65, Eccentricity 21, Area 4, Convex_Area 3.
 Bunlar **silinmedi**, çünkü geçersiz değiller; gerçek iri veya kırık taneleri temsil edebilirler.
+
+## Ek deney tablosu (`processed/ek_fotograf_olculeri.csv`)
+
+Kaynak: Rice Image Dataset (Koklu, Cinar ve Taspinar, 2021), CC0, https://www.kaggle.com/datasets/muratkokludataset/rice-image-dataset
+· indirme 25.12.2026 · 10.000 satır (5 çeşit × 2.000), eksik değer yok.
+
+| Değişken | Açıklama |
+|---|---|
+| file | Fotoğrafın arşivdeki adı |
+| Class | **Hedef:** Arborio, Basmati, Ipsala, Jasmine, Karacadag |
+| group | Çeşit + art arda 500 dosya numarası bloğu (çekim için yaklaşık vekil) |
+| 7 ölçü | Yukarıdaki tanımlar; `skimage.regionprops` ile piksel olarak yeniden çıkarıldı |
+| R/G/B_mean, R/G/B_std | Tane piksellerinde renk kanalının ortalaması ve standart sapması (0–255) |

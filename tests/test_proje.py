@@ -14,6 +14,7 @@ from sklearn.metrics import balanced_accuracy_score, f1_score
 from sklearn.model_selection import train_test_split
 
 from src import config as C
+from src import extra_images as X
 from src.data import clean, load_raw, load_split
 from src.evaluate import mcnemar
 from src.features import add_shape_features, get_xy
@@ -115,3 +116,31 @@ def test_esik_egitimden_gelir(split):
     m = ThresholdRule(feature=j).fit(X.iloc[tr], y.iloc[tr])
     p = json.loads((C.TAB_DIR / "en_iyi_parametreler.json").read_text(encoding="utf-8"))
     assert m.threshold_ == pytest.approx(p["ham7|Eşik kuralı (tek özellik)"]["eşik (orijinal birim)"], abs=1e-2)
+
+
+# ------------------------------------------------------------------ ek deney (5 çeşit, fotoğraflar)
+def test_olcu_cikarma_bilinen_elips():
+    yy, xx = np.mgrid[:250, :250]
+    img = np.zeros((250, 250, 3), np.uint8)
+    img[((xx - 125) / 90) ** 2 + ((yy - 125) / 30) ** 2 <= 1] = (200, 180, 160)
+    m = X.measure_grain(img)
+    assert m["Major_Axis_Length"] == pytest.approx(180, rel=0.02)
+    assert m["Minor_Axis_Length"] == pytest.approx(60, rel=0.02)
+    assert m["Area"] == pytest.approx(np.pi * 90 * 30, rel=0.02)
+    assert (m["R_mean"], m["G_mean"], m["B_mean"]) == (200, 180, 160)
+
+
+def test_ek_grup_bolmesi_gruplari_ayirir():
+    d = pd.read_csv(X.CSV)
+    tr, te = X.group_split(d)
+    assert set(d.group.iloc[tr]).isdisjoint(d.group.iloc[te])
+    assert len(tr) + len(te) == len(d) == 10000 and not d.file.duplicated().any()
+    assert d.iloc[te].groupby("Class").group.nunique().eq(X.TEST_BLOCKS).all()
+
+
+def test_ek_skor_kayitli_modelden_cikar():
+    d = pd.read_csv(X.CSV)
+    _, te = X.group_split(d)
+    r = pd.read_csv(C.TAB_DIR / "ek_sonuclar.csv").query("Bölme == 'grup' and Özellikler == '7 ölçü' and Model == 'RandomForest'")
+    p = joblib.load(C.MODEL_DIR / "ek_7olcu__RandomForest.joblib").predict(d[C.RAW_FEATURES].to_numpy()[te])
+    assert f1_score(d.Class.iloc[te], p, average="macro") == pytest.approx(r["Test macro-F1"].iloc[0], abs=1e-4)

@@ -14,6 +14,7 @@ LogisticRegression da eklenmiştir.
 
 **Kısa sonuç:** kNN ve RandomForest test kümesinde yaklaşık 0,91 macro-F1'e ulaştı. Yalnız tane
 uzunluğuna bakan basit bir eşik kuralı da aynı düzeyde kaldı; ayrımın neredeyse tamamı tane uzunluğundan geliyor.
+Beş çeşitli **ek deneyde** ise tek ölçü yetmiyor: kural 0,842, kNN 0,969, RandomForest 0,974.
 
 ![Sınıflara göre yoğunluk dağılımları](outputs/figures/E4_yogunluk_dagilimlari.png)
 
@@ -27,7 +28,7 @@ python -m src.main
 Komut proje kök klasöründen çalıştırılır. Veri `data/raw/` altında yoksa UCI'den otomatik indirilir.
 Tüm akış bilgisayara göre yaklaşık 1–3 dakika sürer. Sonuçlar `outputs/` klasörüne yazılır.
 
-Otomatik testler (12 test, birkaç saniye): veri temizliği, bölme, sızıntı önlemleri, eşik kuralı ve
+Otomatik testler (15 test, birkaç saniye): veri temizliği, bölme, sızıntı önlemleri, eşik kuralı ve
 raporlanan skorların kayıtlı modellerden yeniden elde edilmesi.
 
 ```bash
@@ -43,6 +44,7 @@ python -m src.train      # yalnız eğitim kümesinde 5-katlı CV + GridSearch
 python -m src.evaluate   # test değerlendirmesi, hata analizi, McNemar, özellik önemi, kalibrasyon
 python -m src.sensitivity # duyarlılık: sadelik (1-SE), kNN ön işleme, eşik ölçütü, EDA kapsamı
 python -m src.robustness  # ayrı çalıştırılır (≈ 2–5 dk): 10 farklı bölmede deneyin tekrarı
+python -m src.extra_images # ayrı çalıştırılır (≈ 1 dk): 5 çeşitli ek deney, hazır ölçü tablosundan
 ```
 
 `notebooks/VM42_rice.ipynb` aynı akışı adım adım, çıktılarıyla birlikte gösterir (sunum için).
@@ -113,6 +115,26 @@ Bu sonuçlardan çıkan başlıca bulgular:
 - Türetilmiş şekil özellikleri CV skorunu en fazla +0.001 artırıyor; bu fark pratikte önemsiz. 1-SE kuralı
   uygulansaydı ham 7 özellik seçilirdi; sonuçlar yakın kalıyor (`outputs/tables/duyarlilik_sadelik.csv`).
 
+## Ek deney: 5 çeşit, tane fotoğrafları, grup bazlı bölme
+
+Vizede yoktu; ana sonuçları değiştirmez. Plan modeller çalıştırılmadan önce yazıldı: [`docs/EK_DENEY_PLANI.md`](docs/EK_DENEY_PLANI.md).
+
+- **Veri:** [Rice Image Dataset](https://www.kaggle.com/datasets/muratkokludataset/rice-image-dataset) (CC0; Koklu, Cinar ve Taspinar, 2021).
+  Seçilen 10.000 fotoğrafın ölçüleri `data/processed/ek_fotograf_olculeri.csv` dosyasındadır. Fotoğraflar (≈ 230 MB) depoda yoktur;
+  `python -m src.extra_images --extract` indirir ve ölçüleri yeniden çıkarır.
+- **Bölme:** Art arda 500 dosya numarası bir grup sayıldı (gerçek çekim kimliği değil, vekil); gruplar bölünmedi.
+
+| Model (test macro-F1, n = 1.965) | 7 ölçü | 7 ölçü + renk |
+|---|---|---|
+| Tek ölçülü kural | 0.842 | 0.842 |
+| kNN | 0.969 | 0.989 |
+| RandomForest | 0.974 | 0.987 |
+
+- **Plan dışı keşif:** Taneleri ≈ 1,35 kat büyük gösteren bir çekim eğitimden çıkarılınca kNN ve RF 374 Jasmine tanesinin
+  hiçbirini tanıyamadı; ölçekten bağımsız orana bakan kural 344'ünü bildi. Piksel ölçüleri çekim düzenine bağlıdır.
+
+![Tipik ve yanlış sınıflanan taneler](outputs/figures/X1_hatali_taneler.png)
+
 ## Sınırlılıklar
 
 - **Aynı fiziksel örnekten çoklu kayıt:** Veride tane/örnek kimliği yok, bu yüzden grup bazlı
@@ -121,7 +143,7 @@ Bu sonuçlardan çıkan başlıca bulgular:
   yalnızca azaltır, ortadan kaldırmaz.
 - **Kapsam:** Veride yalnız iki çeşit ve tek bir görüntüleme düzeni var. Farklı kamera, ışık
   ya da çeşitlerde sonuçlar genellenmeyebilir.
-- **Özellikler:** Yalnız morfolojik özellikler var; renk ve doku özellikleri yok.
+- **Özellikler:** Ana veride yalnız morfolojik özellikler var; renk ve doku özellikleri yok.
   Hataların çoğu, iki çeşidin boyutlarının örtüştüğü bölgede toplanıyor.
 - **EDA:** Tüm keşifsel analiz (grafikler, betimsel istatistik, uzunluk SQL sorgusu) yalnız eğitim
   kümesinde yapıldı; test kümesi bu aşamada görülmedi. Aykırı değer tablosu veri kalitesi kontrolü
@@ -140,6 +162,7 @@ src/features.py      türetilmiş özellikler     src/eda.py       EDA grafikler
 src/models.py        modeller + ızgaralar      src/train.py     CV + GridSearch (yalnız eğitim)
 src/evaluate.py      test + hata analizi       src/sensitivity.py  duyarlılık analizleri
 src/robustness.py    farklı bölmelerde tekrar  src/main.py      tüm akış
+src/extra_images.py  5 çeşitli ek deney        docs/            ek deney planı
 outputs/figures/     E1–E7 (EDA), M1–M6 (model) grafikleri
 outputs/tables/      kalite, SQL, CV, test, hata, McNemar, ablasyon, kalibrasyon, duyarlılık tabloları
 outputs/models/      seçilen modeller (.joblib)
